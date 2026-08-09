@@ -8,7 +8,7 @@ body::-webkit-scrollbar {
   }
   
   body::-webkit-scrollbar-thumb {
-    background-color: rgba(45, 71, 107, 0.4);    /* the colour of the scrollbar */
+    background-color: rgba(30, 41, 59, 0.4);    /* the colour of the scrollbar */
     border-radius: 20px;       /* the roundness of the scrollbar */
     border: none;
   }
@@ -22,8 +22,8 @@ body {
     font-family: 'Roboto', sans-serif;
     font-size: 16px;
     line-height: 20px;
-    background-color: #031f61;
-    color: #8b98a5;
+    background-color: #0F172A;
+    color: #F8FAFC;
 }
 
 h1, h2, p {

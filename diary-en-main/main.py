@@ -32,17 +32,17 @@ class Card(db.Model):
         return f'<Card {self.id}>'
     
 
-
+# Tarea #1. Crear la tabla de usuarios
 class User(db.Model):
+    # Creating the columns
+    # id
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    email = db.Column(db.String(100), nullable=False)
-    password = db.Column(db.String(100), nullable=False)
-        
-
+    email = db.Column (db.String(100), nullable = False)
+    password = db.Column(db.String(100), nullable = False)
 # Lanzamiento de la página de contenido
 @app.route('/', methods=['GET','POST'])
 def login():
-    error = 'Nombre usuario o contraseña incorrecta'
+    error = 'Nombre o usuario incorrecto'
     if request.method == 'POST':
         form_login = request.form['email']
         form_password = request.form['password']
@@ -53,9 +53,17 @@ def login():
             if form_login == user.email and form_password == user.password:
                 session['user_email'] = user.email
                 return redirect('/index')
+            
+                
+        return render_template('login.html', error = error )
+
+                
+
+        
+
      
     else:
-        return render_template('login.html', error = error)
+        return render_template('login.html')
 
 
 
@@ -70,6 +78,7 @@ def reg():
         db.session.add(user)
         db.session.commit()
 
+
         
         return redirect('/')
     
@@ -82,7 +91,7 @@ def reg():
 def index():
     # Tarea # 4. Asegúrese de que el usuario solo vea sus propias tarjetas
     email = session.get('user_email')
-    cards = Card.query.order_by(Card.id).all()
+    cards = Card.query.filter_by(user_email=email).all()
     return render_template('index.html', cards=cards)
 
 # Lanzando la página de la tarjeta
